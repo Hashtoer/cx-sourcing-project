@@ -15,7 +15,7 @@ class ScreenTests(unittest.TestCase):
         self.assertTrue(all(r["evidence_url"].startswith("https://") for r in self.rows))
     def test_lanes_override_scores(self):
         self.assertEqual(sum(r["priority_eligible"] for r in self.ranked),10)
-        self.assertEqual(sum(r["lane"]=="PeakSpan portfolio" for r in self.ranked),3)
+        self.assertEqual(sum(r["lane"] == "Investment precedents" for r in self.ranked), 3)
         self.assertFalse(any(r["priority_eligible"] for r in self.ranked if r["lane"]!="Diligence queue"))
     def test_components_and_order(self):
         for r in self.ranked:

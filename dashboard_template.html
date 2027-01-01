@@ -3,303 +3,442 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applied AI in Customer Experience | Market Map</title>
+<style id="neobrutalism-css">
+__NEOBRUTALISM_CSS__
+</style>
 <style>
 :root {
-  color-scheme: light;
-  --paper: #f6f6f0;
-  --panel: #fff;
-  --ink: #182c25;
-  --muted: #53645a;
-  --line: #dce4dc;
-  --pine: #133d31;
-  --green: #21674f;
-  --soft: #edf5ef;
+  color-scheme: dark;
+  --background: #0e0f0f;
+  --surface: #171919;
+  --raised: #202323;
+  --inset: #111313;
+  --hover: #282d2a;
+  --text: #eeeee8;
+  --muted: #a9b0aa;
+  --edge: #454d48;
+  --divider: #2f3532;
+  --shadow-color: #050606;
+  --accent: #b4c4ab;
+  --accent-hover: #c8d5bf;
+  --accent-surface: #253028;
+  --accent-edge: #72846e;
+  --on-accent: #151c16;
+  --line: 2px solid var(--edge);
+  --shadow: 5px 5px 0 var(--shadow-color);
+  --control-shadow: 2px 2px 0 var(--shadow-color);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
-* { box-sizing: border-box; }
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font: 14px/1.5 system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font: 15px/1.45 system-ui, sans-serif;
 }
 button, input, select { font: inherit; }
 button, summary { cursor: pointer; }
-:focus-visible { outline: 3px solid #569e80; outline-offset: 2px; }
-a { color: var(--green); text-underline-offset: 3px; }
-.wrap { width: min(100% - 64px, 1328px); margin-inline: auto; }
-
-header {
-  padding: 34px 0 38px;
-  border-bottom: 4px solid #a7bfa1;
-  background: var(--pine);
-  color: #fff;
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible,
+.nb-button.default:focus-visible,
+.nb-input.default:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
-header .wrap {
+.wrap { width: min(100% - 64px, 1248px); margin-inline: auto; }
+
+.masthead { background: var(--inset); border-bottom: var(--line); }
+.masthead .wrap {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 850;
+  text-decoration: none;
+}
+.brand-mark {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 3px);
   align-items: end;
-  gap: 24px;
+  justify-content: center;
+  gap: 2px;
+  width: 29px;
+  height: 29px;
+  padding: 5px;
+  border: var(--line);
+  background: var(--accent);
 }
-h1 {
+.brand-mark span { height: 6px; background: var(--on-accent); }
+.brand-mark span:nth-child(2) { height: 10px; }
+.brand-mark span:nth-child(3) { height: 14px; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; font-weight: 700; }
+.site-nav a { text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+
+main { padding: 26px 0 36px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 212px;
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 23px;
+  padding: clamp(20px, 3.2vw, 42px);
+  border: var(--line);
+  background-color: var(--surface);
+  background-image: radial-gradient(#a0b09e24 1px, transparent 1px), linear-gradient(120deg, #222724, #141616 72%);
+  background-size: 12px 12px, auto;
+  box-shadow: 7px 7px 0 var(--shadow-color);
+}
+.hero-copy { justify-self: start; }
+.hero h1 {
   margin: 0;
-  color: #f8faf4;
-  font: 400 clamp(31px, 5vw, 52px)/1.05 Georgia, serif;
-  letter-spacing: -.035em;
+  font: 900 clamp(38px, 5.6vw, 78px)/.98 "Arial Black", "Avenir Next", system-ui, sans-serif;
+  letter-spacing: -.052em;
 }
-header p { color: #d4e6d9; margin: 10px 0 0; }
+.hero p { margin: 14px 0 0; color: var(--muted); font-weight: 650; }
+.hero-side {
+  display: grid;
+  align-self: end;
+  gap: 11px;
+}
 .date {
-  flex-shrink: 0;
-  border-left: 1px solid #709283;
-  padding: 2px 0 2px 16px;
-  color: #d4e6d9;
-  font-size: 12px;
+  border: var(--line);
+  background: var(--inset);
+  color: var(--muted);
+  padding: 10px 12px;
+  font: 750 11px/1.25 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .045em;
 }
-.date time { display: block; color: #fff; font-weight: 650; font-size: 15px; }
+.date time { display: block; margin-top: 4px; color: var(--text); font: 800 17px/1.2 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 
-main { padding: 24px 0 32px; }
-.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.metric, .panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.metric.nb-card, .panel.nb-card {
+  max-width: none;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--line);
+  box-shadow: var(--shadow);
+  transition: none;
 }
-.metric { padding: 14px 18px; }
-.metric .value { font-size: 30px; font-weight: 650; line-height: 1.15; letter-spacing: -.04em; }
-.metric .name { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.metric.nb-card:hover, .panel.nb-card:hover { transform: none; }
+.metric.nb-card { padding: 13px 17px 14px; }
+.metric.nb-card:first-child { background: var(--accent-surface); }
+.metric:first-child .value { color: var(--accent); }
+.metric .value { font-size: clamp(34px, 4vw, 47px); font-weight: 900; line-height: .98; letter-spacing: -.075em; }
+.metric .name { color: var(--muted); font: 750 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; margin-top: 7px; }
 
-.overview { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
-.panel { min-width: 0; padding: 18px 20px; }
-h2 { font-size: 18px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; }
-.sub, .explanation { color: var(--muted); font-size: 13px; margin: 0; }
+.overview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 21px 0; }
+.panel.nb-card { display: block; }
+.panel-heading, .table-title {
+  padding: 11px 16px;
+  border-bottom: var(--line);
+  background: var(--raised);
+}
+h2 { margin: 0; font-size: 21px; font-weight: 850; line-height: 1.15; letter-spacing: -.035em; }
+.sub, .explanation { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+#segments { padding: 11px 16px 15px; }
 .bar-row {
   display: grid;
-  grid-template-columns: minmax(128px, .8fr) 1fr 24px;
-  gap: 10px;
+  grid-template-columns: minmax(132px, .9fr) 1fr 24px;
+  gap: 9px;
   align-items: center;
-  margin-top: 10px;
+  padding: 4px 0;
   font-size: 13px;
+  font-weight: 700;
 }
-.track, .score-bar { background: #e7eee6; overflow: hidden; border-radius: 6px; }
-.track { height: 8px; }
-.fill, .score-bar span { display: block; height: 100%; background: #4c8b70; border-radius: inherit; }
-.bar-count { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
-.lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.lane-button {
+.track.nb-progress, .score-bar.nb-progress {
+  margin: 0;
+  border: 1.5px solid var(--edge);
+  background: var(--inset);
+  box-shadow: none;
+}
+.track.nb-progress { height: 13px; }
+.fill.nb-progress-bar { background: var(--accent); }
+.nb-progress-bar::after { content: none; }
+.bar-count, .lane-button strong { text-align: right; font: 750 13px/1 var(--mono); }
+
+.lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 15px; }
+.lane-button.nb-button.default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 13px;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: var(--line);
+  background: var(--inset);
+  color: var(--text);
+  box-shadow: var(--control-shadow);
+  font: 750 12px/1.15 system-ui, sans-serif;
   text-align: left;
+  text-transform: none;
 }
-.lane-button:hover { border-color: #8baa98; background: #f7faf7; }
-.lane-button.active { color: #164536; border-color: #6f9b84; background: var(--soft); }
-.lane-button strong { font-variant-numeric: tabular-nums; }
+.lane-button.nb-button.default:hover { background: var(--hover); }
+.lane-button.nb-button.default.active { border-color: var(--accent-edge); background: var(--accent-surface); color: var(--accent); }
 
-.table-panel { padding: 0; }
-.table-title { padding: 18px 20px 6px; }
-.tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 20px; }
-.tools input[type=search], .tools select {
-  min-height: 40px;
-  border: 1px solid #bdcbbf;
-  border-radius: 7px;
-  background: #fff;
-  color: var(--ink);
-  padding: 7px 10px;
+.table-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 13px; }
+.tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 13px 16px 9px; }
+.tools .nb-input.default {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: var(--line);
+  background: var(--inset);
+  color: var(--text);
+  box-shadow: var(--control-shadow);
+  font: 650 13px/1.2 system-ui, sans-serif;
 }
-.tools input[type=search] { flex: 1 1 220px; min-width: 0; }
-.checkbox-label { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 13px; }
-.checkbox-label input { accent-color: var(--green); }
-.primary {
-  min-height: 40px;
-  padding: 7px 13px;
-  border: 1px solid var(--green);
-  border-radius: 7px;
-  color: #fff;
-  background: var(--green);
-  font-weight: 650;
+.tools input[type=search] { flex: 1 1 235px; max-width: none; }
+.tools select.nb-input.default { width: auto; min-width: 155px; max-width: 100%; }
+.tools .nb-input.default:hover { background: var(--hover); }
+.tools .nb-input.default::placeholder { color: var(--muted); opacity: 1; }
+.checkbox-label {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
 }
-.primary:not(:disabled):hover { background: var(--pine); }
-.primary:disabled { opacity: .65; cursor: default; }
-.result-count { padding: 0 20px 12px; color: var(--muted); font-size: 12px; }
-.table-scroll { overflow-x: auto; border-radius: 0 0 11px 11px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: 11px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
-th { background: #f3f7f2; color: var(--muted); font-size: 12px; font-weight: 650; }
-td:first-child, th:first-child { padding-left: 20px; }
-td:last-child, th:last-child { padding-right: 20px; text-align: center; }
-tbody tr:hover, tbody tr:focus-within { background: #f8fbf8; }
+.checkbox-label .nb-checkbox {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  border: var(--line);
+  background: var(--inset);
+  box-shadow: var(--control-shadow);
+}
+.checkbox-label .nb-checkbox:checked { background: var(--accent); color: var(--on-accent); }
+.checkbox-label .nb-checkbox:checked::before { font-size: 12px; }
+
+.primary.nb-button.default {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  font: 850 13px/1.3 system-ui, sans-serif;
+  text-transform: none;
+}
+.primary.nb-button.default:hover { background: var(--accent-hover); color: var(--on-accent); }
+.primary.nb-button.default:disabled {
+  transform: none;
+  background: var(--raised);
+  box-shadow: none;
+  color: var(--muted);
+  cursor: default;
+}
+.result-count {
+  padding: 3px 16px 10px;
+  color: var(--muted);
+  font: 650 11px/1.4 var(--mono);
+}
+.table-scroll { overflow-x: auto; border-top: var(--line); }
+.nb-table { margin: 0; font: inherit; }
+.nb-table th, .nb-table td {
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--surface);
+}
+.nb-table th {
+  position: static;
+  border-bottom: var(--line);
+  background: var(--inset);
+  color: var(--muted);
+  font: 750 11px/1.2 var(--mono);
+  letter-spacing: .035em;
+}
+.nb-table th:first-child, .nb-table td:first-child { padding-left: 16px; }
+.nb-table th:last-child, .nb-table td:last-child { padding-right: 16px; text-align: center; }
+.nb-table tbody { font-size: 13px; }
+.nb-table tr:hover { transform: none; box-shadow: none; }
+.nb-table tbody tr:is(:hover, :focus-within) td { background: var(--hover); }
 .company-btn {
   border: 0;
   padding: 0;
   background: none;
-  color: var(--ink);
-  font-weight: 700;
+  color: var(--text);
+  font-weight: 850;
   text-align: left;
   text-decoration: underline;
-  text-decoration-color: #98b6a5;
+  text-decoration-color: var(--accent-edge);
   text-underline-offset: 3px;
 }
-.company-btn:hover { color: var(--green); }
-.cell-sub { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+.company-btn:hover { color: var(--accent); }
+.cell-sub { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
 .pill {
   display: inline-block;
-  padding: 3px 8px;
-  border-radius: 14px;
-  background: #edf1ee;
-  color: #40534b;
+  padding: 3px 6px;
+  border: 1px solid var(--edge);
+  background: var(--raised);
+  color: var(--text);
   font-size: 11px;
-  font-weight: 650;
+  line-height: 1.25;
+  font-weight: 750;
 }
-.pill.queue { color: #0c6148; background: #e2f0e7; }
-.pill.watch { color: #765117; background: #fff1d6; }
-.pill.portfolio { color: #52488d; background: #eeebf7; }
-.pill.exclude { color: #843a35; background: #f9e8e5; }
-.score { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.score-bar { width: 48px; height: 4px; margin-top: 2px; }
-.star {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #fff;
-  color: var(--muted);
-  font-size: 19px;
+.pill.queue { background: var(--accent-surface); color: var(--accent); }
+.pill.watch { background: #312923; color: #dfc5a4; }
+.pill.precedent { background: #242c30; color: #becfd8; }
+.pill.exclude { background: #312622; color: #dcbab0; }
+.score { font: 800 17px/1.2 var(--mono); }
+.score-bar.nb-progress { width: 43px; height: 6px; margin-top: 2px; }
+.score-bar .nb-progress-bar { background: var(--accent); }
+.star.nb-button.default, .close.nb-button.default {
+  display: inline-grid;
+  place-items: center;
+  width: 33px;
+  min-height: 33px;
+  padding: 0;
+  border: var(--line);
+  background: var(--inset);
+  color: var(--text);
+  box-shadow: var(--control-shadow);
+  font: 750 19px/1 system-ui, sans-serif;
 }
-.star:hover { border-color: #a5b5a7; }
-.star.on { color: #765117; background: #fff3d5; border-color: #e5c66d; }
-.empty { text-align: center; padding: 32px; color: var(--muted); }
+.star.nb-button.default.on, .star.nb-button.default:hover { background: var(--accent-surface); color: var(--accent); }
+.nb-table .empty { text-align: center; padding: 30px; color: var(--muted); }
 
-details { margin-top: 14px; }
-summary { font-weight: 650; }
+.methodology { margin-top: 20px; padding: 12px 16px; }
+summary { font-weight: 800; }
 .rubric { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-.rubric div { background: #f3f7f2; padding: 10px; border-radius: 7px; font-size: 12px; }
+.rubric div { border: 1px solid var(--edge); background: var(--inset); padding: 8px; font-size: 12px; }
 .rubric strong { display: block; margin-bottom: 3px; font-size: 13px; }
-.method-note + .method-note { margin-top: 6px; }
-.research-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin: 14px 2px 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-.research-footer nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.research-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; font-size: 12px; color: var(--muted); }
 
 dialog {
-  width: min(660px, calc(100vw - 24px));
+  width: min(660px, calc(100vw - 38px));
   max-height: 90dvh;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--ink);
-  box-shadow: 0 20px 80px #0a211b44;
+  border: var(--line);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 7px 7px 0 var(--shadow-color);
 }
-dialog::backdrop { background: #0a211b99; }
+dialog::backdrop { background: #050606cc; }
 .dialog-head {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--line);
-  background: #f3f7f2;
+  padding: 14px 16px;
+  border-bottom: var(--line);
+  background: var(--raised);
 }
-.dialog-head h2 { font-size: 26px; }
-.close {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-  font-size: 21px;
-}
-.dialog-body { padding: 18px 20px; }
-.detail-block { margin-bottom: 18px; }
-.detail-block h3 { color: var(--muted); font-size: 13px; margin: 0 0 4px; }
-.detail-block p { margin: 4px 0; }
-.source { font-size: 13px; font-weight: 650; }
+.dialog-head h2 { font-size: 29px; margin-bottom: 4px; }
+.close.nb-button.default { flex: 0 0 auto; }
+.close.nb-button.default:hover { background: var(--hover); }
+.dialog-body { padding: 15px 16px 19px; }
+.detail-block { margin-bottom: 15px; }
+.detail-block h3 { margin: 0 0 3px; font: 750 12px/1.3 var(--mono); text-transform: uppercase; }
+.detail-block p { margin: 3px 0; }
+.source { color: var(--accent); font-size: 13px; font-weight: 750; }
 .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; }
-.score-grid div { display: flex; justify-content: space-between; gap: 8px; background: #f3f7f2; border-radius: 5px; padding: 7px 9px; }
+.score-grid div { display: flex; justify-content: space-between; gap: 8px; border: 1px solid var(--edge); background: var(--inset); padding: 6px 8px; }
 .score-grid b { white-space: nowrap; }
-.note { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+.note { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
 
-@media (max-width: 800px) {
-  .wrap { width: calc(100% - 32px); }
-  .overview { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 40px); }
+  .hero { grid-template-columns: minmax(0, 1fr) 175px; gap: 17px; }
   .tools input[type=search] { flex-basis: 100%; }
 }
-@media (max-width: 600px) {
-  .wrap { width: calc(100% - 24px); }
-  header { padding: 24px 0; }
-  header .wrap { flex-direction: column; align-items: start; gap: 14px; }
-  main { padding-top: 14px; }
-  .metrics, .rubric { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .metric, .panel { padding: 12px; }
-  .metric .value { font-size: 25px; }
-  .table-panel { padding: 0; }
-  .table-title, .tools, .result-count { padding-inline: 12px; }
-  .tools select { flex: 1 1 130px; min-width: 0; max-width: 100%; }
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 28px); }
+  .masthead .wrap { min-height: 56px; }
+  .site-nav { justify-content: flex-end; gap: 4px 10px; font-size: 12px; }
+  main { padding-top: 17px; }
+  .hero { grid-template-columns: 1fr; margin-bottom: 17px; box-shadow: var(--shadow); }
+  .hero-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 9px; }
+  .metrics, .rubric { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .metric.nb-card { padding: 10px 12px 12px; }
+  .overview { grid-template-columns: 1fr; gap: 14px; margin: 16px 0; }
+  .nb-table .evidence-col, .nb-table .finance-col { display: none; }
+  .nb-table th, .nb-table td { padding: 9px 6px; }
+  .nb-table th:first-child, .nb-table td:first-child { padding-left: 9px; }
+  .nb-table th:last-child, .nb-table td:last-child { padding-right: 9px; }
+  .score-bar.nb-progress { width: 32px; }
+  .panel-heading, .table-title { padding-inline: 12px; }
+  .tools, .result-count { padding-inline: 12px; }
+  .tools select.nb-input.default { flex: 1 1 125px; min-width: 0; }
   .tools .primary { margin-left: auto; }
-  th, td { padding: 9px 6px; }
-  td:first-child, th:first-child { padding-left: 10px; }
-  td:last-child, th:last-child { padding-right: 10px; }
-  .evidence-col, .finance-col { display: none; }
-  .score-bar { width: 32px; }
+  .date time { font-size: 15px; }
   .score-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 350px) {
+  .hero-side { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-button.default, .nb-input.default, .nb-checkbox, .nb-table tr, .nb-progress-bar { transition: none; }
 }
 </style>
 </head>
-<body>
-<header>
+<body id="top">
+<header class="masthead">
   <div class="wrap">
-    <div>
-      <h1>Applied AI in Customer Experience</h1>
-      <p>Market map and sourcing dashboard for growth-stage software</p>
-    </div>
-    <div class="date">Research snapshot <time datetime="2027-01-01">January 1, 2027</time></div>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      CX Sourcing
+    </a>
+    <nav class="site-nav" aria-label="Research resources">
+      <a href="#methodology">Methodology</a>
+      <a href="research_memo.md" download>Research memo <span aria-hidden="true">↓</span></a>
+    </nav>
   </div>
 </header>
 <main>
   <div class="wrap">
+    <section class="hero" aria-labelledby="dashboard-heading">
+      <div class="hero-copy">
+        <h1 id="dashboard-heading">Applied AI in<br>Customer Experience</h1>
+        <p>Independent research on how AI is used in customer support</p>
+      </div>
+      <div class="hero-side">
+        <div class="date">Research snapshot <time datetime="2027-01-01">January 1, 2027</time></div>
+        <a class="nb-button default primary" href="#companies">View companies <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
     <div class="metrics" id="metrics"></div>
     <div class="overview">
-      <section class="panel">
-        <h2>Market segments</h2>
+      <section class="nb-card panel">
+        <h2 class="panel-heading">Market segments</h2>
         <div id="segments"></div>
       </section>
-      <section class="panel">
-        <h2>Research pipeline</h2>
+      <section class="nb-card panel">
+        <h2 class="panel-heading">Research pipeline</h2>
         <div id="lanes" class="lane-grid" role="group" aria-label="Filter by research lane"></div>
       </section>
     </div>
-    <section class="panel table-panel" aria-labelledby="company-heading">
+    <section class="nb-card panel" id="companies" aria-labelledby="company-heading">
       <div class="table-title">
         <h2 id="company-heading">Company directory</h2>
         <p class="sub">Open a company to see its evidence, score breakdown, and next diligence question.</p>
       </div>
       <div class="tools">
-        <input id="search" type="search" placeholder="Search company, customer, or workflow" aria-label="Search companies">
-        <select aria-label="Filter by segment" id="segment"><option value="">All segments</option></select>
-        <select aria-label="Sort companies" id="sort">
+        <input class="nb-input default" id="search" type="search" placeholder="Search company, customer, or workflow" aria-label="Search companies">
+        <select class="nb-input default" aria-label="Filter by segment" id="segment"><option value="">All segments</option></select>
+        <select class="nb-input default" aria-label="Sort companies" id="sort">
           <option value="priority">Pipeline, then score</option>
           <option value="score">Highest score</option>
           <option value="alpha">Company name</option>
         </select>
-        <label class="checkbox-label"><input type="checkbox" id="shortOnly"> Shortlisted only</label>
-        <button class="primary" id="export" type="button">Export CSV</button>
+        <label class="checkbox-label"><input class="nb-checkbox" type="checkbox" id="shortOnly"> Shortlisted only</label>
+        <button class="nb-button default primary" id="export" type="button">Export CSV <span aria-hidden="true">↓</span></button>
       </div>
       <div class="result-count" id="resultCount" role="status"></div>
       <div class="table-scroll">
-        <table aria-labelledby="company-heading">
+        <table class="nb-table" aria-labelledby="company-heading">
           <thead>
             <tr>
               <th scope="col">Company</th>
@@ -314,7 +453,7 @@ dialog::backdrop { background: #0a211b99; }
         </table>
       </div>
     </section>
-    <details class="panel">
+    <details class="nb-card panel methodology" id="methodology">
       <summary>Research methodology</summary>
       <div class="rubric">
         <div><strong>Theme fit · 30 max</strong>30 for direct fit, 20 for adjacent fit</div>
@@ -323,15 +462,12 @@ dialog::backdrop { background: #0a211b99; }
         <div><strong>Capital context · 20 max</strong>20 for $15–50M disclosed, 10 for other disclosed amounts, 5 for a source without an amount, 0 for no source</div>
         <div><strong>Capital-source year · 10 max</strong>10 for 2025–27, 5 for 2022–24, 0 for older or unknown</div>
       </div>
-      <p class="explanation method-note">The score prioritizes theme fit and the strength of public evidence. Research lanes reflect diligence priority, competitive relevance, portfolio relationships, and transaction status.</p>
-      <p class="explanation method-note">Customer outcomes are vendor-reported and financing records are historical. Verify ownership, current financing plans, and portfolio overlap before outreach.</p>
+      <p class="explanation method-note">The score weighs theme fit and public evidence. Research lanes indicate whether a company is a follow-up lead, a competitive reference, an investment precedent, or a transaction to track.</p>
+      <p class="explanation method-note">Customer outcomes are vendor-reported and use different measurement methods. The financing figures reflect the cited historical disclosures.</p>
     </details>
     <footer class="research-footer">
-      <span>Independent market research</span>
-      <nav aria-label="Research resources">
-        <a href="research_memo.md" download>Research memo (.md)</a>
-        <a href="https://www.peakspancapital.com/why-peakspan" target="_blank" rel="noopener noreferrer">PeakSpan investment themes</a>
-      </nav>
+      <span>Based on public company and investor disclosures</span>
+      <a href="data/companies.csv" download>Source data <span aria-hidden="true">↓</span></a>
     </footer>
   </div>
 </main>
@@ -340,8 +476,8 @@ dialog::backdrop { background: #0a211b99; }
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("companyData").textContent);
-const laneOrder=["Diligence queue","Watchlist","Benchmark","PeakSpan portfolio","Exclude / monitor M&A"];
-const laneClasses={"Diligence queue":"queue","Watchlist":"watch","PeakSpan portfolio":"portfolio","Exclude / monitor M&A":"exclude"};
+const laneOrder=["Diligence queue","Watchlist","Benchmark","Investment precedents","Exclude / monitor M&A"];
+const laneClasses={"Diligence queue":"queue","Watchlist":"watch","Investment precedents":"precedent","Exclude / monitor M&A":"exclude"};
 const evidenceLabels = {
   measured_named: "Named, quantified",
   named: "Named, qualitative",
@@ -364,8 +500,8 @@ function financing(r) {
 }
 function pill(r){return '<span class="pill '+(laneClasses[r.lane]||"")+'">'+esc(r.lane)+'</span>';}
 function renderOverview(){
- const metrics=[["Companies mapped",data.length],["Diligence leads",data.filter(r=>r.lane==="Diligence queue").length],["Market segments",new Set(data.map(r=>r.segment)).size],["Portfolio comparators",data.filter(r=>r.lane==="PeakSpan portfolio").length]];
- $("metrics").innerHTML=metrics.map(([name,n])=>'<div class="metric"><div class="value">'+n+'</div><div class="name">'+name+'</div></div>').join("");
+ const metrics=[["Companies mapped",data.length],["Diligence leads",data.filter(r=>r.lane==="Diligence queue").length],["Market segments",new Set(data.map(r=>r.segment)).size],["Investment precedents",data.filter(r=>r.lane==="Investment precedents").length]];
+ $("metrics").innerHTML=metrics.map(([name,n])=>'<div class="nb-card metric"><div class="value">'+n+'</div><div class="name">'+name+'</div></div>').join("");
  const segments = [...new Set(data.map(r => r.segment))].sort();
  const counts = segments.map(segment => ({
    name: segment,
@@ -375,14 +511,14 @@ function renderOverview(){
  counts.sort((a, b) => b.total - a.total);
  $("segments").innerHTML = counts.map(({name, total}) =>
    '<div class="bar-row"><span>' + esc(name) + '</span>' +
-   '<div class="track" aria-hidden="true"><div class="fill" style="width:' + 100 * total / max + '%"></div></div>' +
+   '<div class="nb-progress track" aria-hidden="true"><div class="nb-progress-bar fill" style="width:' + 100 * total / max + '%"></div></div>' +
    '<span class="bar-count">' + total + '</span></div>'
  ).join("");
  segments.forEach(segment => $("segment").add(new Option(segment, segment)));
  renderLanes();
 }
 function renderLanes(){
- $("lanes").innerHTML=["",...laneOrder].map(l=>'<button class="lane-button '+(selectedLane===l?"active":"")+'" type="button" data-lane="'+esc(l)+'" aria-pressed="'+(selectedLane===l)+'">'+esc(l||"All companies")+' <strong>'+data.filter(r=>!l||r.lane===l).length+'</strong></button>').join("");
+ $("lanes").innerHTML=["",...laneOrder].map(l=>'<button class="nb-button default lane-button '+(selectedLane===l?"active":"")+'" type="button" data-lane="'+esc(l)+'" aria-pressed="'+(selectedLane===l)+'">'+esc(l||"All companies")+' <strong>'+data.filter(r=>!l||r.lane===l).length+'</strong></button>').join("");
 }
 function filtered(){
  let q=$("search").value.toLowerCase().trim(),s=$("segment").value;
@@ -406,8 +542,8 @@ function render() {
       '<span class="cell-sub">' + evidenceLabels[row.signal] + '</span></td>' +
       '<td class="finance-col">' + financing(row) + '</td>' +
       '<td><span class="score">' + row.score + '</span>' +
-      '<div class="score-bar" aria-hidden="true"><span style="width:' + row.score + '%"></span></div></td>' +
-      '<td><button class="star' + (shortlisted ? " on" : "") + '" type="button" data-save="' + company +
+      '<div class="nb-progress score-bar" aria-hidden="true"><div class="nb-progress-bar" style="width:' + row.score + '%"></div></div></td>' +
+      '<td><button class="nb-button default star' + (shortlisted ? " on" : "") + '" type="button" data-save="' + company +
       '" aria-label="Shortlist ' + company + '" aria-pressed="' + shortlisted + '">' +
       (shortlisted ? "★" : "☆") + '</button></td></tr>';
   }).join("") : '<tr><td class="empty" colspan="6">No companies match these filters.</td></tr>';
@@ -420,14 +556,14 @@ function toggle(name){
 function showDetail(name){
  const r=data.find(x=>x.company===name);if(!r)return;featured=name;
  const maxima=[30,30,10,20,10];
- $("detailContent").innerHTML='<div class="dialog-head"><div><h2 id="detailTitle">'+esc(r.company)+'</h2>'+pill(r)+' <span class="cell-sub">'+esc(r.segment)+' · '+esc(r.buyer)+'</span></div><button class="close" aria-label="Close" id="closeDialog">×</button></div><div class="dialog-body">'+
+ $("detailContent").innerHTML='<div class="dialog-head"><div><h2 id="detailTitle">'+esc(r.company)+'</h2>'+pill(r)+' <span class="cell-sub">'+esc(r.segment)+' · '+esc(r.buyer)+'</span></div><button type="button" class="nb-button default close" aria-label="Close" id="closeDialog">×</button></div><div class="dialog-body">'+
  '<div class="detail-block"><h3>Product and evidence</h3><p>'+esc(r.product)+'</p><p><strong>'+esc(r.customer)+'</strong> — '+esc(r.evidence)+'</p>'+link(r.evidence_url,"Customer / deployment source")+'</div>'+
  '<div class="detail-block"><h3>Historical financing</h3><p>'+financing(r)+'</p>'+link(r.capital_url,"Financing source")+'</div>'+
  '<div class="detail-block"><h3>Research score · '+r.score+'/100</h3><div class="score-grid">'+Object.entries(r.components).map(([k,v],i)=>'<div><span>'+esc(k)+'</span><b>'+v+' / '+maxima[i]+'</b></div>').join("")+'</div></div>'+
  '<div class="detail-block"><h3>Lane rationale</h3><p>'+esc(r.lane_reason)+'</p>'+link(r.additional_url,"Additional source")+'</div>'+
  '<div class="detail-block"><h3>Next diligence question</h3><p>'+esc(r.diligence_question)+'</p></div>'+
  '<p class="note">Public sources document historical events and reported outcomes. Verify current conditions during diligence.</p>'+
- '<div class="dialog-actions"><button class="primary" id="detailSave">'+(saved.has(name)?"Remove from shortlist":"Add to shortlist")+'</button></div></div>';
+ '<div class="dialog-actions"><button type="button" class="nb-button default primary" id="detailSave">'+(saved.has(name)?"Remove from shortlist":"Add to shortlist")+'</button></div></div>';
  $("closeDialog").onclick=()=>$("detail").close();$("detailSave").onclick=()=>toggle(name);
  if(!$("detail").open)$("detail").showModal();
 }

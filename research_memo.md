@@ -1,12 +1,12 @@
 # Applied AI in Customer Experience
 
-**Growth-equity research memo · January 1, 2027**
+**Independent market research · January 1, 2027**
 
-## Investment thesis
+## Research thesis
 
-Customer experience (CX) software is moving from answering questions to executing workflows such as changing an order, routing a call, or reviewing an interaction for quality. The investment thesis is that products with reliable integrations, clear escalation rules, and repeatable customer outcomes can sustain adoption and earn expansion revenue. Implementation costs, pricing, and renewal behavior will determine how much of that value accrues to the vendor.
+Customer experience (CX) software is moving from answering questions to executing workflows such as changing an order, routing a call, or reviewing an interaction for quality. Reliable integrations, clear escalation rules, and repeatable customer outcomes may help explain which products keep customers and grow within accounts. Implementation costs, pricing, and renewal behavior determine how much of that value accrues to the vendor.
 
-The [market map](dashboard.html) covers 22 vendors across four segments. It includes 10 diligence leads, two watchlist companies, five competitive benchmarks, three portfolio comparators, and two companies tracked for M&A. The scope overlaps PeakSpan's publicly described Customer Experience Management and Commerce Technology themes. PeakSpan lists Tidio, EvaluAgent, and Cyara as portfolio partners, so the map uses them as comparators and as inputs to the portfolio overlap review. [PeakSpan investment themes](https://www.peakspancapital.com/why-peakspan) · [Portfolio partnerships](https://www.peakspancapital.com/partnerships/all)
+The [market map](dashboard.html) covers 22 vendors across four segments. The sample includes 10 companies for deeper research, two watchlist companies, five competitive benchmarks, three historical investment precedents, and two companies tracked for M&A. Customer deployments, financing disclosures, and transaction announcements provide the evidence for each company’s placement.
 
 Several vendors publish customer deployments with reported outcomes, including resolution rates, call volumes, user satisfaction, and time savings. The figures establish where to look for evidence of buyer value. They use different definitions and need case-by-case verification. Across all four segments, a central diligence question is whether standalone products can defend distribution, differentiation, and margins as incumbent helpdesks bundle AI features.
 
@@ -45,13 +45,17 @@ The queue prioritizes public research follow-up. The [source dataset](data/compa
 ## Research workflow
 
 1. Record the buyer, named customer, deployed workflow, reported outcome, and source for each candidate.
-2. Apply the [scoring rubric](README.md#screening-methodology) and document the lane rationale. Confirm ownership, M&A activity, and portfolio overlap before any outreach.
+2. Apply the [scoring rubric](README.md#screening-methodology) and document why each company belongs in its research lane. Check ownership and transaction status, and identify the closest product alternatives.
 3. Validate pricing and unit economics through public pricing, customer references, and management conversations as available. Record the denominator, period, and quality threshold for each outcome.
 4. Use the largest open question to guide the next diligence step.
 
-## Portfolio monitoring
+## Investment precedents
 
-For Tidio, compare commerce support products by workflow coverage, pricing unit, and adoption of AI features among existing helpdesk customers. For EvaluAgent and Cyara, track which products can evaluate and test AI agent interactions alongside human-agent and interactive voice response workflows.
+Three companies with public investment disclosures offer reference points for how adjacent products are adopted and expanded. Their customer cases make those comparisons more concrete.
+
+- **Tidio** helps frame the commerce question. How much of an existing helpdesk’s customer base adopts AI for new workflows such as order tracking and merchant support? [Rapyd case study](https://www.tidio.com/customers/rapyd/)
+- **EvaluAgent** provides a QA and coaching comparison. Look at quality coverage, agent adoption, and whether the customer expands into additional modules. [Atos case study](https://www.evaluagent.com/case-studies/atos-average-handle-time/)
+- **Cyara** brings in the testing side of customer experience. Ask whether monitoring and testing tools can cover AI agent conversations in addition to existing voice workflows. [AT&T case study](https://cyara.com/customers/att/)
 
 ## Operating metrics
 

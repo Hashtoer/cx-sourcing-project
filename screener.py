@@ -8,7 +8,7 @@ from collections import Counter
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
-LANES = ("Diligence queue", "Watchlist", "Benchmark", "PeakSpan portfolio", "Exclude / monitor M&A")
+LANES = ("Diligence queue", "Watchlist", "Benchmark", "Investment precedents", "Exclude / monitor M&A")
 SEGMENTS = ("Enterprise CX agents", "Commerce CX", "Voice AI", "Agent assist & QA")
 AS_OF = "2027-01-01"
 
@@ -61,6 +61,8 @@ def screen(rows):
 
 def build():
     rows = screen(load_companies())
+    stylesheet = (ROOT / "vendor" / "neobrutalismcss-1.0.0.css").read_text(encoding="utf-8")
+    template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
     output = ROOT / "data" / "screened_companies.csv"
     fields = [k for k in rows[0] if k != "components"] + ["score_theme","score_customer","score_deployment","score_capital","score_freshness"]
     with output.open("w",newline="",encoding="utf-8") as f:
@@ -71,8 +73,8 @@ def build():
             base.update(zip(fields[-5:],row["components"].values()))
             w.writerow(base)
     payload = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
-    template = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
-    (ROOT / "dashboard.html").write_text(template.replace("__COMPANY_DATA__",payload),encoding="utf-8")
+    dashboard = template.replace("__NEOBRUTALISM_CSS__", stylesheet).replace("__COMPANY_DATA__", payload)
+    (ROOT / "dashboard.html").write_text(dashboard, encoding="utf-8")
     print(f"Built {len(rows)} records from {len(set(r['segment'] for r in rows))} segments")
     print("Lanes:",dict(Counter(r["lane"] for r in rows)))
     print("Diligence queue:")

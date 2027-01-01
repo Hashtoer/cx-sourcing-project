@@ -1,45 +1,38 @@
-# Applied AI in Customer Experience
+# applied ai in customer experience
 
-A growth-equity market map and sourcing dashboard for business-to-business customer experience (CX) software. The January 1, 2027 research snapshot covers 22 companies across enterprise CX agents, commerce CX, voice AI, and agent assist and quality assurance.
+a small, independent research project about where ai is actually being used in customer support. the jan 1, 2027 snapshot covers 22 companies across enterprise support agents, ecommerce support, voice ai, and agent assist and qa.
 
-## Explore the dashboard
+## open it
 
-Open [dashboard.html](dashboard.html) directly in a browser. The dashboard runs offline with embedded data. External source links require an internet connection.
+open [dashboard.html](dashboard.html) in your browser. it works offline. you only need internet to open the links to outside sources.
 
-- Use the pipeline buttons to browse 10 diligence leads, two watchlist companies, five competitive benchmarks, three PeakSpan portfolio comparators, and two companies tracked for M&A.
-- Search by company, customer, or workflow. Filter by segment and sort by pipeline, score, or company name.
-- Open a company to see its customer and financing evidence, score breakdown, lane rationale, and next diligence question.
-- Star companies to build a shortlist. The browser retains it where local storage is available. The CSV export includes the active filters and shortlist status.
+start with the diligence queue if you want the 10 companies flagged for a closer look. click a company to see its customer evidence, funding history, and the question worth asking next. star a few to make a shortlist, or export your current view as a csv.
 
-Read the [research memo](research_memo.md) for the investment thesis, questions for the diligence queue, and the metrics used to evaluate deployments. The project is independent of PeakSpan Capital.
+want the reasoning behind the map? it’s in the [research memo](research_memo.md). the underlying records and source links are in [data/companies.csv](data/companies.csv).
 
-## Screening methodology
+## screening methodology
 
-The score measures theme fit and the strength of the public evidence. Research lanes are assigned separately based on diligence priority, competitive relevance, portfolio relationships, and transaction status. The default dashboard view sorts by lane, then by score within each lane.
+the score is out of 100. it gives more weight to companies that fit the theme and show a real customer workflow with a measurable result. the research lanes are assigned separately. by default, the dashboard groups companies by lane and sorts each lane by score.
 
-| Score component | Points |
+| what gets scored | points |
 |---|---|
-| Theme proximity | Direct 30, adjacent 20 |
-| Customer evidence | Named and quantified 30, named and qualitative 20, anonymous and quantified 10, unverified 0 |
-| Deployment specificity | Documented workflow 10, product description only 0 |
-| Capital context | Disclosed amount of $15–50M 20, other disclosed amount 10, source without a round amount 5, no source 0 |
-| Capital-source year | 2025–27 10, 2022–24 5, older or unknown 0 |
+| theme fit | direct 30, adjacent 20 |
+| customer evidence | named and quantified 30, named and qualitative 20, anonymous and quantified 10, unverified 0 |
+| deployment | documented workflow 10, product description only 0 |
+| financing | $15–50m disclosed 20, other disclosed amount 10, source without an amount 5, no source 0 |
+| financing source year | 2025–27 10, 2022–24 5, older or unknown 0 |
 
-The $15–50M band is a research scoring input. The data labels historical financing rounds and disclosed portfolio investments by type. The capital-source year records the year of the cited disclosure when available. See [screener.py](screener.py) for the implementation.
+the funding figures are historical, and the outcome numbers come from the cited sources. a reported resolution rate and a call-volume figure tell you different things. check how each source measured the result before comparing them.
 
-Customer outcomes are reported by vendors or investors, and measures such as resolution rate and call volume can use different denominators. Historical financing and transaction records establish context for follow-up. Verify current ownership, financing plans, and portfolio overlap before outreach.
+## update the data
 
-## Maintain the research
-
-1. Update [data/companies.csv](data/companies.csv) with the customer or financing evidence, its source URL, and the rationale for any lane change.
-2. Rebuild the dashboard and [scored CSV](data/screened_companies.csv). The build uses the [HTML template](dashboard_template.html) and requires Python 3.10 or later. It uses the standard library.
-3. Run the tests to verify the dataset, scoring, and generated output.
-
-Run these commands from the project folder.
+edit [data/companies.csv](data/companies.csv) and include a source link when you add or change a claim. run this from the project folder with python 3.10 or newer.
 
 ```sh
 python3 screener.py
 python3 -m unittest discover -s tests -v
 ```
 
-With Node.js installed, run `node tests/test_dashboard.js` to check the dashboard's filtering, company details, shortlist state, and CSV handling.
+the script rebuilds the html and [scored csv](data/screened_companies.csv). if you have node.js, `node tests/test_dashboard.js` checks the browser-side logic.
+
+the styling uses [neobrutalismcss 1.0.0](vendor/neobrutalismcss-1.0.0.css), bundled into the dashboard.
