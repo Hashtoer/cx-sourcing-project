@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applied AI in Customer Experience | Market Map</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f6f0;
+  --panel: #fff;
+  --ink: #182c25;
+  --muted: #53645a;
+  --line: #dce4dc;
+  --pine: #133d31;
+  --green: #21674f;
+  --soft: #edf5ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #569e80; outline-offset: 2px; }
+a { color: var(--green); text-underline-offset: 3px; }
+.wrap { width: min(100% - 64px, 1328px); margin-inline: auto; }
+
+header {
+  padding: 34px 0 38px;
+  border-bottom: 4px solid #a7bfa1;
+  background: var(--pine);
+  color: #fff;
+}
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+h1 {
+  margin: 0;
+  color: #f8faf4;
+  font: 400 clamp(31px, 5vw, 52px)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+}
+header p { color: #d4e6d9; margin: 10px 0 0; }
+.date {
+  flex-shrink: 0;
+  border-left: 1px solid #709283;
+  padding: 2px 0 2px 16px;
+  color: #d4e6d9;
+  font-size: 12px;
+}
+.date time { display: block; color: #fff; font-weight: 650; font-size: 15px; }
+
+main { padding: 24px 0 32px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.metric, .panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.metric { padding: 14px 18px; }
+.metric .value { font-size: 30px; font-weight: 650; line-height: 1.15; letter-spacing: -.04em; }
+.metric .name { color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+.overview { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.panel { min-width: 0; padding: 18px 20px; }
+h2 { font-size: 18px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; }
+.sub, .explanation { color: var(--muted); font-size: 13px; margin: 0; }
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(128px, .8fr) 1fr 24px;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.track, .score-bar { background: #e7eee6; overflow: hidden; border-radius: 6px; }
+.track { height: 8px; }
+.fill, .score-bar span { display: block; height: 100%; background: #4c8b70; border-radius: inherit; }
+.bar-count { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.lane-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+.lane-button:hover { border-color: #8baa98; background: #f7faf7; }
+.lane-button.active { color: #164536; border-color: #6f9b84; background: var(--soft); }
+.lane-button strong { font-variant-numeric: tabular-nums; }
+
+.table-panel { padding: 0; }
+.table-title { padding: 18px 20px 6px; }
+.tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 20px; }
+.tools input[type=search], .tools select {
+  min-height: 40px;
+  border: 1px solid #bdcbbf;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  padding: 7px 10px;
+}
+.tools input[type=search] { flex: 1 1 220px; min-width: 0; }
+.checkbox-label { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 13px; }
+.checkbox-label input { accent-color: var(--green); }
+.primary {
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid var(--green);
+  border-radius: 7px;
+  color: #fff;
+  background: var(--green);
+  font-weight: 650;
+}
+.primary:not(:disabled):hover { background: var(--pine); }
+.primary:disabled { opacity: .65; cursor: default; }
+.result-count { padding: 0 20px 12px; color: var(--muted); font-size: 12px; }
+.table-scroll { overflow-x: auto; border-radius: 0 0 11px 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 11px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { background: #f3f7f2; color: var(--muted); font-size: 12px; font-weight: 650; }
+td:first-child, th:first-child { padding-left: 20px; }
+td:last-child, th:last-child { padding-right: 20px; text-align: center; }
+tbody tr:hover, tbody tr:focus-within { background: #f8fbf8; }
+.company-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #98b6a5;
+  text-underline-offset: 3px;
+}
+.company-btn:hover { color: var(--green); }
+.cell-sub { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+.pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 14px;
+  background: #edf1ee;
+  color: #40534b;
+  font-size: 11px;
+  font-weight: 650;
+}
+.pill.queue { color: #0c6148; background: #e2f0e7; }
+.pill.watch { color: #765117; background: #fff1d6; }
+.pill.portfolio { color: #52488d; background: #eeebf7; }
+.pill.exclude { color: #843a35; background: #f9e8e5; }
+.score { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-bar { width: 48px; height: 4px; margin-top: 2px; }
+.star {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 19px;
+}
+.star:hover { border-color: #a5b5a7; }
+.star.on { color: #765117; background: #fff3d5; border-color: #e5c66d; }
+.empty { text-align: center; padding: 32px; color: var(--muted); }
+
+details { margin-top: 14px; }
+summary { font-weight: 650; }
+.rubric { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.rubric div { background: #f3f7f2; padding: 10px; border-radius: 7px; font-size: 12px; }
+.rubric strong { display: block; margin-bottom: 3px; font-size: 13px; }
+.method-note + .method-note { margin-top: 6px; }
+.research-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 14px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.research-footer nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+dialog {
+  width: min(660px, calc(100vw - 24px));
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  box-shadow: 0 20px 80px #0a211b44;
+}
+dialog::backdrop { background: #0a211b99; }
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #f3f7f2;
+}
+.dialog-head h2 { font-size: 26px; }
+.close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 21px;
+}
+.dialog-body { padding: 18px 20px; }
+.detail-block { margin-bottom: 18px; }
+.detail-block h3 { color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+.detail-block p { margin: 4px 0; }
+.source { font-size: 13px; font-weight: 650; }
+.score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; }
+.score-grid div { display: flex; justify-content: space-between; gap: 8px; background: #f3f7f2; border-radius: 5px; padding: 7px 9px; }
+.score-grid b { white-space: nowrap; }
+.note { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 800px) {
+  .wrap { width: calc(100% - 32px); }
+  .overview { grid-template-columns: 1fr; }
+  .tools input[type=search] { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 24px); }
+  header { padding: 24px 0; }
+  header .wrap { flex-direction: column; align-items: start; gap: 14px; }
+  main { padding-top: 14px; }
+  .metrics, .rubric { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric, .panel { padding: 12px; }
+  .metric .value { font-size: 25px; }
+  .table-panel { padding: 0; }
+  .table-title, .tools, .result-count { padding-inline: 12px; }
+  .tools select { flex: 1 1 130px; min-width: 0; max-width: 100%; }
+  .tools .primary { margin-left: auto; }
+  th, td { padding: 9px 6px; }
+  td:first-child, th:first-child { padding-left: 10px; }
+  td:last-child, th:last-child { padding-right: 10px; }
+  .evidence-col, .finance-col { display: none; }
+  .score-bar { width: 32px; }
+  .score-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Applied AI in Customer Experience</h1>
+      <p>Market map and sourcing dashboard for growth-stage software</p>
+    </div>
+    <div class="date">Research snapshot <time datetime="2027-01-01">January 1, 2027</time></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="metrics" id="metrics"></div>
+    <div class="overview">
+      <section class="panel">
+        <h2>Market segments</h2>
+        <div id="segments"></div>
+      </section>
+      <section class="panel">
+        <h2>Research pipeline</h2>
+        <div id="lanes" class="lane-grid" role="group" aria-label="Filter by research lane"></div>
+      </section>
+    </div>
+    <section class="panel table-panel" aria-labelledby="company-heading">
+      <div class="table-title">
+        <h2 id="company-heading">Company directory</h2>
+        <p class="sub">Open a company to see its evidence, score breakdown, and next diligence question.</p>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search company, customer, or workflow" aria-label="Search companies">
+        <select aria-label="Filter by segment" id="segment"><option value="">All segments</option></select>
+        <select aria-label="Sort companies" id="sort">
+          <option value="priority">Pipeline, then score</option>
+          <option value="score">Highest score</option>
+          <option value="alpha">Company name</option>
+        </select>
+        <label class="checkbox-label"><input type="checkbox" id="shortOnly"> Shortlisted only</label>
+        <button class="primary" id="export" type="button">Export CSV</button>
+      </div>
+      <div class="result-count" id="resultCount" role="status"></div>
+      <div class="table-scroll">
+        <table aria-labelledby="company-heading">
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col">Research lane</th>
+              <th scope="col" class="evidence-col">Customer evidence</th>
+              <th scope="col" class="finance-col">Historical financing</th>
+              <th scope="col">Score</th>
+              <th scope="col">Save</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details class="panel">
+      <summary>Research methodology</summary>
+      <div class="rubric">
+        <div><strong>Theme fit · 30 max</strong>30 for direct fit, 20 for adjacent fit</div>
+        <div><strong>Customer evidence · 30 max</strong>30 for named and quantified, 20 for named and qualitative, 10 for anonymous and quantified, 0 for unverified</div>
+        <div><strong>Deployment · 10 max</strong>10 for a documented workflow, 0 for a product description</div>
+        <div><strong>Capital context · 20 max</strong>20 for $15–50M disclosed, 10 for other disclosed amounts, 5 for a source without an amount, 0 for no source</div>
+        <div><strong>Capital-source year · 10 max</strong>10 for 2025–27, 5 for 2022–24, 0 for older or unknown</div>
+      </div>
+      <p class="explanation method-note">The score prioritizes theme fit and the strength of public evidence. Research lanes reflect diligence priority, competitive relevance, portfolio relationships, and transaction status.</p>
+      <p class="explanation method-note">Customer outcomes are vendor-reported and financing records are historical. Verify ownership, current financing plans, and portfolio overlap before outreach.</p>
+    </details>
+    <footer class="research-footer">
+      <span>Independent market research</span>
+      <nav aria-label="Research resources">
+        <a href="research_memo.md" download>Research memo (.md)</a>
+        <a href="https://www.peakspancapital.com/why-peakspan" target="_blank" rel="noopener noreferrer">PeakSpan investment themes</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div id="detailContent"></div></dialog>
+<script id="companyData" type="application/json">[{"company": "Maven AGI", "segment": "Enterprise CX agents", "lane": "Diligence queue", "buyer": "Enterprise CX / operations", "product": "AI agents that unify customer context across service systems", "customer": "Rho", "evidence": "Vendor reports Rho maintained 95% CSAT while serving 12% more contacts.", "signal": "measured_named", "evidence_url": "https://www.mavenagi.com/solutions/customer-service", "capital_event": "Series B", "capital_amount_usd_m": "50", "capital_year": "2025", "capital_url": "https://www.mavenagi.com/resources/series-b", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "A documented $50M historical round and named outcome make it worth examining enterprise repeatability.", "diligence_question": "What are implementation time, verified ARR mix, and retention by customer cohort?", "additional_url": "", "score": 100, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 10}, "priority_eligible": true}, {"company": "Level AI", "segment": "Agent assist & QA", "lane": "Diligence queue", "buyer": "Enterprise contact center and QA teams", "product": "Customer experience intelligence, QA and agent support", "customer": "Empyrean Benefits Solutions", "evidence": "Vendor reports more than 13K agent hours saved annually in the implementation.", "signal": "measured_named", "evidence_url": "https://thelevel.ai/case-studies/empyrean", "capital_event": "Series C", "capital_amount_usd_m": "39.4", "capital_year": "2024", "capital_url": "https://thelevel.ai/blog/levelai-series-c-funding", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The Empyrean deployment and disclosed $39.4M round support further research. Review product and account overlap with EvaluAgent.", "diligence_question": "What is net revenue retention by QA-only and multi-module accounts, and how does it differ from EvaluAgent?", "additional_url": "", "score": 95, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 5}, "priority_eligible": true}, {"company": "Balto", "segment": "Agent assist & QA", "lane": "Diligence queue", "buyer": "Contact-center sales and service operations", "product": "Real-time coaching, QA and voice automation", "customer": "Florida Window & Door", "evidence": "Vendor describes roughly 30% increases in conversion and appointments after rollout.", "signal": "measured_named", "evidence_url": "https://www.balto.ai/case-study/30-more-appointments-in-just-months-florida-window-door/", "capital_event": "Series B", "capital_amount_usd_m": "37.5", "capital_year": "2021", "capital_url": "https://www.balto.ai/blog/balto-raises-37-5m-pushes-to-close-execution-gap-for-contact-centers/", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The customer case supports research into guidance adoption. Update the ownership and financing record and assess overlap with EvaluAgent.", "diligence_question": "Has real-time guidance maintained customer adoption and retention as autonomous voice products emerge?", "additional_url": "", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 0}, "priority_eligible": true}, {"company": "Bland AI", "segment": "Voice AI", "lane": "Diligence queue", "buyer": "Enterprise phone operations", "product": "Programmable phone agents and in-house voice models", "customer": "Alpha Drive", "evidence": "Vendor describes dealership workflows in which AI handles routine calls and escalates complex ones.", "signal": "named", "evidence_url": "https://www.bland.ai/customers/alpha-drive", "capital_event": "Series B (historical)", "capital_amount_usd_m": "40", "capital_year": "2025", "capital_url": "https://www.bland.ai/blog/bland-raises-a-40m-series-b", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The dealership deployment warrants follow-up on reliability and call economics. Review the Series C announcement for more recent financing context.", "diligence_question": "What is gross margin after telephony/inference and repeatability of regulated deployments?", "additional_url": "https://www.bland.ai/blog/series-c", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 10}, "priority_eligible": true}, {"company": "PolyAI", "segment": "Voice AI", "lane": "Diligence queue", "buyer": "Enterprise contact centers", "product": "Voice agents for automated customer phone conversations", "customer": "Golden Nugget", "evidence": "Vendor reports automation of 34% of hotel reservation calls.", "signal": "measured_named", "evidence_url": "https://poly.ai/customers", "capital_event": "Series D", "capital_amount_usd_m": "86", "capital_year": "2025", "capital_url": "https://poly.ai/blog/polyai-raises-86-million-series-d", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The reservation deployment warrants follow-up on repeatability and unit economics. Update the financing context after the historical $86M round.", "diligence_question": "What is the revenue mix by outcome, usage and contract, and what share of cost is inference?", "additional_url": "", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 10}, "priority_eligible": true}, {"company": "Gorgias", "segment": "Commerce CX", "lane": "Diligence queue", "buyer": "Ecommerce CX and revenue teams", "product": "Commerce helpdesk with AI support and shopping assistance", "customer": "Caitlyn Minimalist", "evidence": "Vendor describes order-history-aware support and personalized product recommendations for the merchant.", "signal": "named", "evidence_url": "https://www.gorgias.com/customers/caitlyn-minimalist", "capital_event": "Series C-2", "capital_amount_usd_m": "29", "capital_year": "2024", "capital_url": "https://www.gorgias.com/blog/series-c2-ai-powered-cx?ref-position=other", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The disclosed $29M round and merchant deployment support further research. Review product overlap with Tidio.", "diligence_question": "How much ARR is AI attach versus core helpdesk, and what is merchant retention by size?", "additional_url": "", "score": 85, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 5}, "priority_eligible": true}, {"company": "Observe.AI", "segment": "Agent assist & QA", "lane": "Diligence queue", "buyer": "Contact-center operations and QA leaders", "product": "AI quality management, conversation analytics and agent assistance", "customer": "DoorDash", "evidence": "Vendor describes nearly comprehensive automated quality coverage across about 19K support agents.", "signal": "measured_named", "evidence_url": "https://www.observe.ai/customers/doordash-scales-customer-centric-ai-across-19-000-agents-with-nearly-100-automated-quality-coverage", "capital_event": "Series C", "capital_amount_usd_m": "125", "capital_year": "2022", "capital_url": "https://www.observe.ai/press-releases/observe-ai-raises-125m-series-c-to-usher-in-ai-empowered-era-for-contact-centers", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Historical round was larger and dated; could be instructive but update capital and assess EvaluAgent overlap.", "diligence_question": "How durable are QA contract renewals when customers consolidate their contact-center stacks?", "additional_url": "", "score": 85, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 5}, "priority_eligible": true}, {"company": "Voiceflow", "segment": "Voice AI", "lane": "Diligence queue", "buyer": "CX product teams and developers", "product": "Collaborative tooling to build and deploy conversational agents", "customer": "Turo", "evidence": "Vendor reports 82% bot satisfaction across more than 23K conversations in initial deployment.", "signal": "measured_named", "evidence_url": "https://www.voiceflow.com/stories/how-turo-built-chatbot-in-two-months", "capital_event": "Announced round (page updated 2024)", "capital_amount_usd_m": "15", "capital_year": "", "capital_url": "https://www.voiceflow.com/stories/voiceflow-raises-15m", "theme_fit": "adjacent", "deployment": "deployed", "lane_reason": "Agent-building infrastructure rather than finished CX application, but customer adoption supports examination.", "diligence_question": "How do seat, usage and hosting economics compare; what drives developer-to-enterprise conversion?", "additional_url": "", "score": 80, "components": {"Theme proximity": 20, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 0}, "priority_eligible": true}, {"company": "Gladly", "segment": "Commerce CX", "lane": "Diligence queue", "buyer": "Retail and commerce CX teams", "product": "Commerce AI for service and shopping interactions", "customer": "Groove Life", "evidence": "Vendor reports 78% AI resolution for the merchant.", "signal": "measured_named", "evidence_url": "https://www.gladly.ai/customers/", "capital_event": "Aggregate funding reported", "capital_amount_usd_m": "", "capital_year": "", "capital_url": "https://www.gladly.ai/innovation-lab/agentic-commerce-launch/", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Retail-specific customer evidence; vendor reports over $200M raised cumulatively, not a current round.", "diligence_question": "What are recurring versus usage revenues and current unit economics; is there Tidio overlap?", "additional_url": "", "score": 75, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 5, "Capital source freshness": 0}, "priority_eligible": true}, {"company": "Replicant", "segment": "Voice AI", "lane": "Diligence queue", "buyer": "Enterprise contact centers", "product": "AI voice agents that resolve routine calls and transfer complex cases", "customer": "Bulwark", "evidence": "Vendor describes reduced seasonal staffing needs in pest-control service operations.", "signal": "named", "evidence_url": "https://replicant.com/case-studies/bulwark", "capital_event": "Series B", "capital_amount_usd_m": "78", "capital_year": "2022", "capital_url": "https://www.replicant.com/blog/replicant-series-b-announcement", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Older and larger historical funding round; named customer case warrants updated financing and operating data.", "diligence_question": "What is the retention and automation ROI across home services, insurance, and transport?", "additional_url": "", "score": 75, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 5}, "priority_eligible": true}, {"company": "Yuma AI", "segment": "Commerce CX", "lane": "Watchlist", "buyer": "Ecommerce merchants", "product": "AI agents with order edits, refunds, returns and helpdesk integrations", "customer": "EvryJewels", "evidence": "Vendor reports 89% ticket automation and 150K+ monthly tickets at this merchant.", "signal": "measured_named", "evidence_url": "https://yuma.ai/", "capital_event": "Round announcement (source year)", "capital_amount_usd_m": "5", "capital_year": "2025", "capital_url": "https://yuma.ai/blogs/yuma-ai-raises-5-million-to-transform-e-commerce-customer-support-with-advanced-ai-agents", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Strong public deployment claim, but disclosed historical round is small; scale and financing readiness remain open.", "diligence_question": "Can independent customer references validate automation, and how concentrated is revenue?", "additional_url": "", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 10}, "priority_eligible": false}, {"company": "Retell AI", "segment": "Voice AI", "lane": "Watchlist", "buyer": "Developers and enterprise contact centers", "product": "Platform for building and managing production voice agents", "customer": "Lenovo", "evidence": "Vendor reports over 200K monthly technical-support calls handled in more than 17 languages.", "signal": "measured_named", "evidence_url": "https://www.retellai.com/case-study/lenovo-ai-voice-agent-tech-support", "capital_event": "Seed", "capital_amount_usd_m": "4.6", "capital_year": "2024", "capital_url": "https://www.retellai.com/blog/seed-announcement", "theme_fit": "adjacent", "deployment": "deployed", "lane_reason": "A November 2026 company update reports a $100M annualized revenue run rate. Verify the revenue mix and current financing plans alongside the historical seed disclosure.", "diligence_question": "How much revenue comes from direct enterprise customers versus resellers and developer usage?", "additional_url": "", "score": 75, "components": {"Theme proximity": 20, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 5}, "priority_eligible": false}, {"company": "Parloa", "segment": "Voice AI", "lane": "Benchmark", "buyer": "Enterprise contact centers", "product": "Voice-led AI agent management for customer service", "customer": "HSE", "evidence": "Vendor states the retailer uses automation to answer three million customer calls per year.", "signal": "measured_named", "evidence_url": "https://www.parloa.com/customers/", "capital_event": "Series D", "capital_amount_usd_m": "350", "capital_year": "2026", "capital_url": "https://www.parloa.com/parloa-in-the-press/parloa-valued-at-3-billion-with-350m-series-d/", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Enterprise call volume and the disclosed $350M round make Parloa a useful benchmark for deployment at scale.", "diligence_question": "What security, multilingual, and integration capabilities are becoming table stakes?", "additional_url": "", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 10}, "priority_eligible": false}, {"company": "Cresta", "segment": "Agent assist & QA", "lane": "Benchmark", "buyer": "Enterprise contact-center leaders", "product": "Real-time guidance, automated summaries, and virtual agents", "customer": "Achieve", "evidence": "Vendor reports 75% less after-call work in the deployment.", "signal": "measured_named", "evidence_url": "https://cresta.com/customers/achieve", "capital_event": "Series D", "capital_amount_usd_m": "125", "capital_year": "2024", "capital_url": "https://cresta.com/blog/cresta-raises-125m-to-create-the-unified-platform-for-human-and-virtual-agents", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Large historical financing and broad platform; benchmark against narrower QA and guidance businesses.", "diligence_question": "How does human-agent guidance coexist with fully autonomous agents, and how are modules priced?", "additional_url": "", "score": 85, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 5}, "priority_eligible": false}, {"company": "Decagon", "segment": "Enterprise CX agents", "lane": "Benchmark", "buyer": "Enterprise service leaders", "product": "Omnichannel conversational agents for customer interactions", "customer": "Chime; Oura; Avis Budget Group", "evidence": "Vendor identifies these enterprises as deployments of its conversational platform.", "signal": "named", "evidence_url": "https://decagon.ai/about", "capital_event": "Series D", "capital_amount_usd_m": "250", "capital_year": "2026", "capital_url": "https://decagon.ai/blog/series-d-announcement", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "A much larger disclosed financing round makes this useful as a competitive benchmark rather than an initial sourcing target.", "diligence_question": "How does the buyer choose between Decagon, Sierra, and an incumbent helpdesk?", "additional_url": "", "score": 80, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 10}, "priority_eligible": false}, {"company": "Sierra", "segment": "Enterprise CX agents", "lane": "Benchmark", "buyer": "Enterprise CX leaders", "product": "Agents that execute support and other customer-lifecycle workflows", "customer": "SoFi; Chime", "evidence": "Vendor describes agents handling banking and routine member-service questions.", "signal": "named", "evidence_url": "https://sierra.ai/learn/companies-using-ai-agents-for-customer-service", "capital_event": "Announced Series F", "capital_amount_usd_m": "1750", "capital_year": "2026", "capital_url": "https://sierra.ai/blog/series-f-30b?trk=public_post_comment-text", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "The November 2026 financing and enterprise deployments make Sierra a useful benchmark for pricing and workflow depth.", "diligence_question": "Which vertical workflows justify premium pricing, and what is the cost per successful resolution?", "additional_url": "", "score": 80, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 10, "Capital source freshness": 10}, "priority_eligible": false}, {"company": "Intercom", "segment": "Enterprise CX agents", "lane": "Benchmark", "buyer": "Support teams", "product": "Fin AI agent and customer service platform", "customer": "tado°", "evidence": "Vendor reports workflows completed at rates of up to 70% during seasonal service demand.", "signal": "measured_named", "evidence_url": "https://www.intercom.com/customers/tado-fin", "capital_event": "Not reviewed", "capital_amount_usd_m": "", "capital_year": "", "capital_url": "", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Established support platform serves as an incumbent competitive baseline; current financing not reviewed.", "diligence_question": "How does bundling Fin with helpdesk seats affect pricing power for standalone AI agents?", "additional_url": "", "score": 70, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 0, "Capital source freshness": 0}, "priority_eligible": false}, {"company": "EvaluAgent", "segment": "Agent assist & QA", "lane": "PeakSpan portfolio", "buyer": "Contact-center QA and performance teams", "product": "AI-powered quality management and coaching", "customer": "Atos Outsourcing", "evidence": "Vendor reports a 10% AHT reduction and 3% improvement in CSAT following rollout; consultancy also contributed.", "signal": "measured_named", "evidence_url": "https://www.evaluagent.com/case-studies/atos-average-handle-time/", "capital_event": "PeakSpan-listed Series A investment", "capital_amount_usd_m": "20", "capital_year": "2023", "capital_url": "https://www.peakspancapital.com/partnership/evaluagent", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "PeakSpan lists EvaluAgent as active; use as a portfolio comparator and conflict screen.", "diligence_question": "Which QA workflows should become autonomous, and what additional data integrations increase expansion?", "additional_url": "https://www.peakspancapital.com/partnership/evaluagent", "score": 95, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 5}, "priority_eligible": false}, {"company": "Tidio", "segment": "Commerce CX", "lane": "PeakSpan portfolio", "buyer": "SMB and ecommerce support", "product": "Helpdesk, live chat and Lyro AI service agent", "customer": "Rapyd", "evidence": "Vendor reports a 42% resolution rate for the fintech's merchant support deployment.", "signal": "measured_named", "evidence_url": "https://www.tidio.com/customers/rapyd/", "capital_event": "PeakSpan-listed Series B investment", "capital_amount_usd_m": "25", "capital_year": "", "capital_url": "https://www.peakspancapital.com/partnerships/all", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "PeakSpan lists Tidio as active; portfolio comparator, not a new prospect.", "diligence_question": "Where could AI attach, cross-sell or upmarket expansion improve retention? ", "additional_url": "https://www.peakspancapital.com/partnerships/all", "score": 90, "components": {"Theme proximity": 30, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 0}, "priority_eligible": false}, {"company": "Cyara", "segment": "Agent assist & QA", "lane": "PeakSpan portfolio", "buyer": "CX infrastructure and QA teams", "product": "CX testing and monitoring across customer journeys", "customer": "AT&T", "evidence": "Vendor reports 91% less IVR testing time compared with manual testing.", "signal": "measured_named", "evidence_url": "https://cyara.com/customers/att/", "capital_event": "PeakSpan-listed Series A investment", "capital_amount_usd_m": "27", "capital_year": "", "capital_url": "https://www.peakspancapital.com/partnerships/all", "theme_fit": "adjacent", "deployment": "deployed", "lane_reason": "PeakSpan lists Cyara as active; relevant infrastructure comparator, not a new prospect.", "diligence_question": "Can AI agent testing be added to existing customer journeys as an expansion module?", "additional_url": "https://www.peakspancapital.com/partnerships/all", "score": 80, "components": {"Theme proximity": 20, "Customer evidence": 30, "Deployment specificity": 10, "Capital context": 20, "Capital source freshness": 0}, "priority_eligible": false}, {"company": "Ada", "segment": "Enterprise CX agents", "lane": "Exclude / monitor M&A", "buyer": "Enterprise support teams", "product": "AI customer service agents across voice, chat and digital service", "customer": "Square; YETI; monday.com", "evidence": "Vendor identifies major brands and reports more than four billion aggregate interactions.", "signal": "named", "evidence_url": "https://www.ada.cx/about/", "capital_event": "Aggregate funding reported", "capital_amount_usd_m": "", "capital_year": "", "capital_url": "https://www.ada.cx/about/", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Ada announced it was joining forces with Dialpad; do not treat as a standalone prospect without checking deal status.", "diligence_question": "Track transaction completion and possible combined-platform pricing.", "additional_url": "https://www.ada.cx/full-stack-with-dialpad/", "score": 65, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 5, "Capital source freshness": 0}, "priority_eligible": false}, {"company": "Forethought", "segment": "Enterprise CX agents", "lane": "Exclude / monitor M&A", "buyer": "Support operations", "product": "AI agents for triage, assistance and resolution", "customer": "Grammarly", "evidence": "Vendor describes Grammarly using Forethought to replace less capable chatbots.", "signal": "named", "evidence_url": "https://forethought.ai/customers", "capital_event": "Not reviewed", "capital_amount_usd_m": "", "capital_year": "", "capital_url": "", "theme_fit": "direct", "deployment": "deployed", "lane_reason": "Forethought's own site says it is part of Zendesk; a competitive signal rather than an independent lead.", "diligence_question": "What capabilities does Zendesk gain through the combination?", "additional_url": "https://forethought.ai/about", "score": 60, "components": {"Theme proximity": 30, "Customer evidence": 20, "Deployment specificity": 10, "Capital context": 0, "Capital source freshness": 0}, "priority_eligible": false}]</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("companyData").textContent);
+const laneOrder=["Diligence queue","Watchlist","Benchmark","PeakSpan portfolio","Exclude / monitor M&A"];
+const laneClasses={"Diligence queue":"queue","Watchlist":"watch","PeakSpan portfolio":"portfolio","Exclude / monitor M&A":"exclude"};
+const evidenceLabels = {
+  measured_named: "Named, quantified",
+  named: "Named, qualitative",
+  measured_anonymous: "Anonymous, quantified",
+  unverified: "Unverified evidence"
+};
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=(url,label)=>url?'<a class="source" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':"";
+let selectedLane="", featured=null;
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem("cx-sourcing-shortlist-v1")||"[]"));}catch{}
+function financing(r) {
+  if (r.capital_event === "Not reviewed") return "<strong>Not reviewed</strong>";
+  const amount = r.capital_amount_usd_m
+    ? "$" + Number(r.capital_amount_usd_m).toLocaleString("en-US") + "M"
+    : "No round amount";
+  const year = r.capital_year ? " · " + r.capital_year : "";
+  return '<strong>' + esc(amount) + '</strong><span class="cell-sub">' + esc(r.capital_event + year) + '</span>';
+}
+function pill(r){return '<span class="pill '+(laneClasses[r.lane]||"")+'">'+esc(r.lane)+'</span>';}
+function renderOverview(){
+ const metrics=[["Companies mapped",data.length],["Diligence leads",data.filter(r=>r.lane==="Diligence queue").length],["Market segments",new Set(data.map(r=>r.segment)).size],["Portfolio comparators",data.filter(r=>r.lane==="PeakSpan portfolio").length]];
+ $("metrics").innerHTML=metrics.map(([name,n])=>'<div class="metric"><div class="value">'+n+'</div><div class="name">'+name+'</div></div>').join("");
+ const segments = [...new Set(data.map(r => r.segment))].sort();
+ const counts = segments.map(segment => ({
+   name: segment,
+   total: data.filter(r => r.segment === segment).length
+ }));
+ const max = Math.max(...counts.map(segment => segment.total));
+ counts.sort((a, b) => b.total - a.total);
+ $("segments").innerHTML = counts.map(({name, total}) =>
+   '<div class="bar-row"><span>' + esc(name) + '</span>' +
+   '<div class="track" aria-hidden="true"><div class="fill" style="width:' + 100 * total / max + '%"></div></div>' +
+   '<span class="bar-count">' + total + '</span></div>'
+ ).join("");
+ segments.forEach(segment => $("segment").add(new Option(segment, segment)));
+ renderLanes();
+}
+function renderLanes(){
+ $("lanes").innerHTML=["",...laneOrder].map(l=>'<button class="lane-button '+(selectedLane===l?"active":"")+'" type="button" data-lane="'+esc(l)+'" aria-pressed="'+(selectedLane===l)+'">'+esc(l||"All companies")+' <strong>'+data.filter(r=>!l||r.lane===l).length+'</strong></button>').join("");
+}
+function filtered(){
+ let q=$("search").value.toLowerCase().trim(),s=$("segment").value;
+ let rows=data.filter(r=>(!selectedLane||r.lane===selectedLane)&&(!s||r.segment===s)&&(!$("shortOnly").checked||saved.has(r.company))&&(!q||[r.company,r.product,r.customer,r.buyer,r.evidence,r.segment].join(" ").toLowerCase().includes(q)));
+ const sort=$("sort").value;
+ if(sort==="alpha")rows.sort((a,b)=>a.company.localeCompare(b.company));
+ else if(sort==="score")rows.sort((a,b)=>b.score-a.score||a.company.localeCompare(b.company));
+ return rows;
+}
+function render() {
+  const rows = filtered();
+  $("resultCount").textContent = rows.length + " of " + data.length + " companies · " + saved.size + " shortlisted";
+  $("export").disabled = rows.length === 0;
+  $("rows").innerHTML = rows.length ? rows.map(row => {
+    const company = esc(row.company);
+    const shortlisted = saved.has(row.company);
+    return '<tr><td><button type="button" class="company-btn" data-company="' + company + '">' + company + '</button>' +
+      '<span class="cell-sub">' + esc(row.segment) + '</span></td>' +
+      '<td>' + pill(row) + '</td>' +
+      '<td class="evidence-col">' + esc(row.customer) +
+      '<span class="cell-sub">' + evidenceLabels[row.signal] + '</span></td>' +
+      '<td class="finance-col">' + financing(row) + '</td>' +
+      '<td><span class="score">' + row.score + '</span>' +
+      '<div class="score-bar" aria-hidden="true"><span style="width:' + row.score + '%"></span></div></td>' +
+      '<td><button class="star' + (shortlisted ? " on" : "") + '" type="button" data-save="' + company +
+      '" aria-label="Shortlist ' + company + '" aria-pressed="' + shortlisted + '">' +
+      (shortlisted ? "★" : "☆") + '</button></td></tr>';
+  }).join("") : '<tr><td class="empty" colspan="6">No companies match these filters.</td></tr>';
+}
+function toggle(name){
+ if(saved.has(name))saved.delete(name);else saved.add(name);
+ try{localStorage.setItem("cx-sourcing-shortlist-v1",JSON.stringify([...saved]));}catch{}
+ render();if(featured&&$("detail").open)showDetail(featured);
+}
+function showDetail(name){
+ const r=data.find(x=>x.company===name);if(!r)return;featured=name;
+ const maxima=[30,30,10,20,10];
+ $("detailContent").innerHTML='<div class="dialog-head"><div><h2 id="detailTitle">'+esc(r.company)+'</h2>'+pill(r)+' <span class="cell-sub">'+esc(r.segment)+' · '+esc(r.buyer)+'</span></div><button class="close" aria-label="Close" id="closeDialog">×</button></div><div class="dialog-body">'+
+ '<div class="detail-block"><h3>Product and evidence</h3><p>'+esc(r.product)+'</p><p><strong>'+esc(r.customer)+'</strong> — '+esc(r.evidence)+'</p>'+link(r.evidence_url,"Customer / deployment source")+'</div>'+
+ '<div class="detail-block"><h3>Historical financing</h3><p>'+financing(r)+'</p>'+link(r.capital_url,"Financing source")+'</div>'+
+ '<div class="detail-block"><h3>Research score · '+r.score+'/100</h3><div class="score-grid">'+Object.entries(r.components).map(([k,v],i)=>'<div><span>'+esc(k)+'</span><b>'+v+' / '+maxima[i]+'</b></div>').join("")+'</div></div>'+
+ '<div class="detail-block"><h3>Lane rationale</h3><p>'+esc(r.lane_reason)+'</p>'+link(r.additional_url,"Additional source")+'</div>'+
+ '<div class="detail-block"><h3>Next diligence question</h3><p>'+esc(r.diligence_question)+'</p></div>'+
+ '<p class="note">Public sources document historical events and reported outcomes. Verify current conditions during diligence.</p>'+
+ '<div class="dialog-actions"><button class="primary" id="detailSave">'+(saved.has(name)?"Remove from shortlist":"Add to shortlist")+'</button></div></div>';
+ $("closeDialog").onclick=()=>$("detail").close();$("detailSave").onclick=()=>toggle(name);
+ if(!$("detail").open)$("detail").showModal();
+}
+function csvValue(v){let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportRows(){
+ let list=filtered();if(!list.length)return;
+ let keys=Object.keys(list[0]).filter(k=>k!=="components").concat(["shortlisted"]);
+ const csv=[keys.map(csvValue).join(","),...list.map(r=>keys.map(k=>csvValue(k==="shortlisted"?saved.has(r.company):r[k])).join(","))].join("\r\n");
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.href=url;a.download="cx_filtered_research.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+}
+$("lanes").addEventListener("click", event => {
+  const button = event.target.closest("[data-lane]");
+  if (!button || button.dataset.lane === selectedLane) return;
+  const previous = $("lanes").querySelector(".active");
+  previous.classList.remove("active");
+  previous.setAttribute("aria-pressed", "false");
+  button.classList.add("active");
+  button.setAttribute("aria-pressed", "true");
+  selectedLane = button.dataset.lane;
+  render();
+});
+$("rows").addEventListener("click",e=>{const c=e.target.closest("[data-company]"),s=e.target.closest("[data-save]");if(c)showDetail(c.dataset.company);if(s)toggle(s.dataset.save);});
+["search","segment","sort","shortOnly"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("export").addEventListener("click",exportRows);
+$("detail").addEventListener("close",()=>featured=null);
+$("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close();});
+renderOverview();render();
+</script>
+</body>
+</html>
